@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lay Pyay Pro AI - 2026 Master Hub</title>
+
+    <!-- 🌐 UI Assets & Animations -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pyidaungsu:wght@400;700&family=Padauk:wght@400;700&display=swap');
+
+        :root {
+            --primary: #3b82f6;
+            --accent-gemini: #0ea5e9;
+            --bg-dark: #020617;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Pyidaungsu', 'Padauk', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f1f5f9;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 40%);
+        }
+
+        /* 💎 UI Layout */
+        .glass-panel { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(24px); border-bottom: 1px solid var(--border); transition: transform 0.5s ease; }
+        .header-collapsed { transform: translateY(-85%); }
+        .toggle-nav-btn { position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%); background: var(--primary); width: 60px; height: 30px; border-radius: 0 0 30px 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 200; box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4); }
+        .nav-tab { padding: 10px 16px; font-weight: 900; color: #94a3b8; border-radius: 14px; font-size: 10px; cursor: pointer; transition: 0.3s; text-transform: uppercase; }
+        .nav-tab.active { color: white; background: var(--primary); box-shadow: 0 0 15px var(--primary); }
+        .premium-card { background: var(--glass); border-radius: 3rem; border: 1px solid var(--border); transition: 0.3s; position: relative; overflow: hidden; }
+        .premium-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .btn-action { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); padding: 15px; border-radius: 2rem; font-weight: 900; cursor: pointer; transition: 0.3s; border: none; color: white; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-action:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        .voice-chip { padding: 12px; background: rgba(255,255,255,0.05); border-radius: 15px; cursor: pointer; text-align: center; border: 2px solid transparent; font-size: 11px; font-weight: bold; transition: 0.2s; color: #94a3b8; }
+        .voice-chip.active { background: var(--primary); border-color: white; color: white; transform: scale(1.05); }
+        
+        .upload-box { aspect-ratio: 16/9; background: rgba(0,0,0,0.3); border: 2px dashed var(--border); border-radius: 2rem; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; overflow: hidden; transition: 0.3s; }
+        .mic-btn { width: 80px; height: 80px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 30px; cursor: pointer; margin: 0 auto; box-shadow: 0 0 20px var(--primary); }
+        
+        /* 📸 Visual Admin Slip Card (Matching Image_6a2c83.jpg) */
+        .admin-slip-card { background: #0f172a; padding: 20px; border-radius: 1.5rem; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 20px; position: relative; width: 100%; text-align: left; }
+        .admin-slip-img { width: 100%; border-radius: 1rem; margin-top: 15px; border: 1px solid rgba(255,255,255,0.1); display: block; background: #000; }
+        .delete-btn { position: absolute; top: 20px; right: 20px; color: #ef4444; font-size: 20px; cursor: pointer; transition: 0.3s; z-index: 10; }
+        .delete-btn:hover { transform: scale(1.2); }
+        .quick-send-btn { width: 100%; margin-top: 15px; padding: 12px; background: #1e3a8a; color: white; border-radius: 12px; font-weight: 900; text-transform: uppercase; font-size: 10px; cursor: pointer; transition: 0.3s; letter-spacing: 1px; }
+        .quick-send-btn:hover { background: #1e40af; box-shadow: 0 0 15px #1e40af; }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        .demo-item { aspect-ratio: 16/9; background: #000; border-radius: 1rem; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
+        .char-preset { aspect-ratio: 1; border-radius: 12px; overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: 0.3s; }
+        .char-preset.active { border-color: var(--primary); transform: scale(1.1); box-shadow: 0 0 15px var(--primary); }
+    </style>
+</head>
+<body class="min-h-screen pb-20" onclick="primeAudio()">
+
+<!-- 📢 Audio Setup Banner -->
+<div id="audioInitBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-[2000] bg-blue-600 px-6 py-4 rounded-2xl shadow-2xl text-center animate__animated animate__bounceInDown">
+    <p class="text-xs font-black text-white mb-3">🔔 အချက်ပေးသံ Alarm စနစ်ကို စတင်ရန် ဤနေရာကို နှိပ်ပေးပါ။</p>
+    <button onclick="primeAudioAndHide()" class="px-6 py-2 bg-white text-blue-600 font-black rounded-lg text-[10px] uppercase">ACTIVATE ALARM</button>
+</div>
+
+<header id="mainHeader" class="glass-panel sticky top-0 z-[100] p-4 lg:p-6 text-center shadow-2xl">
+    <div class="toggle-nav-btn" onclick="toggleHeader()">
+        <i class="fa-solid fa-chevron-up"></i>
+    </div>
+    <div class="container mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4 cursor-pointer" onclick="location.reload()">
+            <div class="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center shadow-xl">
+                <i class="fa-solid fa-wand-magic-sparkles text-white text-xl"></i>
+            </div>
+            <div class="text-left">
+                <h1 class="text-2xl font-black text-blue-400 uppercase leading-none tracking-tighter text-left">Lay Pyay AI</h1>
+                <p class="text-[8px] font-black text-slate-500 uppercase tracking-widest mt-1 text-left">2026 Master Hub Pro</p>
+            </div>
+        </div>
+        <div class="flex gap-2 bg-white/5 p-1 rounded-2xl border border-white/10 shadow-inner">
+            <div onclick="switchStudio('gemini')" id="tab-gemini" class="nav-tab active">1. Gemini Hub</div>
+            <div onclick="switchStudio('openai')" id="tab-openai" class="nav-tab">2. OpenAI Creative</div>
+            <div onclick="switchStudio('runway')" id="tab-runway" class="nav-tab">3. Runway AI</div>
+            <div onclick="switchStudio('account')" id="tab-account" class="nav-tab">4. Account Hub</div>
+        </div>
+        <div id="authWrapper">
+            <button id="loginBtn" onclick="loginWithGoogle()" class="px-8 py-2.5 bg-blue-600 text-white font-black rounded-xl text-xs uppercase tracking-widest shadow-lg">Login</button>
+            <div id="userInfoPanel" class="hidden flex items-center gap-4 bg-white/5 p-2 pr-3 rounded-2xl border border-white/10 shadow-xl">
+                <div class="text-right">
+                    <p id="displayEmail" class="text-[9px] text-slate-400 font-bold truncate max-w-[120px]"></p>
+                    <p class="text-lg font-black text-yellow-400 leading-none mt-1"><span id="userCreditsDisplay">0</span> CR</p>
+                </div>
+                <button onclick="logout()" class="w-10 h-10 bg-red-500/10 text-red-500 rounded-xl flex items-center justify-center hover:bg-red-500 transition-all">
+                    <i class="fa-solid fa-power-off"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container mx-auto px-4 mt-12 pb-40 max-w-6xl">
+    
+    <!-- 🛡️ PAGE 1: GEMINI HUB -->
+    <div id="gemini-studio" class="studio-card space-y-16 animate__animated animate__fadeIn">
+        <div class="text-center space-y-3">
+            <h2 class="text-6xl font-black uppercase tracking-tighter text-center text-blue-500">Gemini Lab</h2>
+            <p class="text-slate-400 font-bold uppercase tracking-widest text-sm text-center">AI အဆင့်မြင့် ဝန်ဆောင်မှု ၉ မျိုး</p>
+        </div>
+
+        <!-- 1. AI Voice -->
+        <div class="premium-card p-10 border-t-8 border-blue-500 space-y-8 shadow-xl">
+            <h3 class="text-2xl font-black uppercase text-center"><i class="fa-solid fa-microphone-lines mr-2 text-blue-500"></i> (၁) Burmese AI Voice (၇ သံ)</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3" id="voiceSelectorList">
+                <div class="voice-chip active" data-id="female_1" id="v-female_1" onclick="selectVoiceID('female_1')">မိန်းမသံ ၁</div>
+                <div class="voice-chip" data-id="female_2" id="v-female_2" onclick="selectVoiceID('female_2')">မိန်းမသံ ၂</div>
+                <div class="voice-chip" data-id="female_3" id="v-female_3" onclick="selectVoiceID('female_3')">မိန်းမသံ ၃</div>
+                <div class="voice-chip" data-id="male_1" id="v-male_1" onclick="selectVoiceID('male_1')">ယောက်ကျား ၁</div>
+                <div class="voice-chip" data-id="male_2" id="v-male_2" onclick="selectVoiceID('male_2')">ယောက်ကျား ၂</div>
+                <div class="voice-chip" data-id="male_3" id="v-male_3" onclick="selectVoiceID('male_3')">ယောက်ကျား ၃</div>
+                <div class="voice-chip" data-id="child" id="v-child" onclick="selectVoiceID('child')">ကလေးအသံ</div>
+            </div>
+            <textarea id="voiceOnlyInput" rows="3" class="w-full bg-slate-900 border border-white/10 rounded-3xl p-6 text-xl text-white text-center outline-none focus:border-blue-500 shadow-inner" placeholder="ဖတ်ပြစေလိုသော မြန်မာစာသား ရေးသားပါ..."></textarea>
+            <button id="voiceBtn" onclick="runVoiceOnly()" class="btn-action w-full text-xl uppercase tracking-widest shadow-blue-500/20">AI ဖတ်ပြမည် (၁ CREDIT)</button>
+        </div>
+
+        <!-- 2. Voice Translator -->
+        <div class="premium-card p-10 border-t-8 border-yellow-500 space-y-8 text-center">
+            <h3 class="text-2xl font-black uppercase text-center"><i class="fa-solid fa-language mr-2 text-yellow-500"></i> (၂) မြန်မာ-ထိုင်း စကားပြန် (LIVE MIC)</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="text-center space-y-6">
+                    <div class="mic-btn" id="mic-btn"><i class="fa-solid fa-microphone"></i></div>
+                    <p class="text-xs font-black text-slate-500 uppercase animate-pulse">Hold to Speak (ဖိပြီးပြောပါ)</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-6 bg-black/40 rounded-3xl border border-white/5 min-h-[100px] shadow-inner">
+                        <p class="text-[9px] font-black uppercase opacity-40 mb-2 text-left">Recognized Text</p>
+                        <p id="recognizedText" class="text-lg font-bold text-center text-slate-300">နားထောင်နေပါသည်...</p>
+                    </div>
+                    <div class="p-6 bg-blue-600/10 rounded-3xl border border-blue-500/20 min-h-[100px] shadow-inner">
+                        <p class="text-[9px] font-black uppercase text-blue-400 mb-2 text-left">Translation Result</p>
+                        <p id="translatedText" class="text-xl font-black text-blue-400 text-center">---</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Remaining Tools Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="premium-card p-8 text-center space-y-4 border-t-4 border-yellow-500 shadow-lg">
+                <i class="fa-solid fa-language text-4xl text-yellow-500"></i>
+                <h4 class="font-black uppercase">(၂) VOICE TRANSLATOR</h4>
+                <button class="btn-action w-full text-xs">OPEN TOOL</button>
+            </div>
+            <div class="premium-card p-8 text-center space-y-4 border-t-4 border-pink-500 shadow-lg">
+                <i class="fa-solid fa-user-gear text-4xl text-pink-500"></i>
+                <h4 class="font-black uppercase">(၃) FaceSwap Master</h4>
+                <button class="btn-action w-full text-xs">OPEN TOOL</button>
+            </div>
+            <div class="premium-card p-8 text-center space-y-4 border-t-4 border-emerald-500 shadow-lg">
+                <i class="fa-solid fa-image text-4xl text-emerald-500"></i>
+                <h4 class="font-black uppercase">(၄) BG Swap Master</h4>
+                <button class="btn-action w-full text-xs">OPEN TOOL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🤖 PAGE 2: OPENAI STUDIO -->
+    <div id="openai-studio" class="studio-card hidden space-y-12 animate__animated animate__fadeIn text-center">
+        <h2 class="text-6xl font-black uppercase tracking-tighter">Talking <span class="text-emerald-500">Avatar</span></h2>
+        <div class="premium-card p-12 border-t-8 border-emerald-500 shadow-2xl space-y-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="demo-item"></div><div class="demo-item"></div>
+                <div class="demo-item"></div><div class="demo-item"></div>
+            </div>
+            <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-8">Select Character (၉ ပုံ)</p>
+            <div class="grid grid-cols-3 md:grid-cols-9 gap-2">
+                <div class="char-preset active" onclick="selectChar(this)"><img src="https://img.freepik.com/free-photo/view-3d-cat-wearing-suit_23-2150746434.jpg" class="w-full h-full object-cover"></div>
+                <div class="char-preset" onclick="selectChar(this)"><img src="https://img.freepik.com/free-photo/digital-art-style-character-illustration_23-2151130381.jpg" class="w-full h-full object-cover"></div>
+                <div class="char-preset" onclick="selectChar(this)"><img src="https://img.freepik.com/free-photo/3d-render-cute-boy-portrait_23-2150746430.jpg" class="w-full h-full object-cover"></div>
+                <div class="char-preset" onclick="selectChar(this)"><img src="https://img.freepik.com/free-photo/portrait-3d-boy-suit_23-2151130383.jpg" class="w-full h-full object-cover"></div>
+                <div class="char-preset" onclick="selectChar(this)"><img src="https://img.freepik.com/free-photo/3d-cartoon-style-character_23-2151130385.jpg" class="w-full h-full object-cover"></div>
+                <div class="char-preset" onclick="selectChar(this)"><img src="https://img.freepik.com/free-photo/portrait-man-3d-cartoon-style_23-2151130387.jpg" class="w-full h-full object-cover"></div>
+                <div class="char-preset" onclick="selectChar(this)"><img src="https://img.freepik.com/free-photo/portrait-woman-3d-cartoon-style_23-2151130389.jpg" class="w-full h-full object-cover"></div>
+                <div class="char-preset" onclick="selectChar(this)"><img src="https://img.freepik.com/free-photo/portrait-3d-girl-suit_23-2151130391.jpg" class="w-full h-full object-cover"></div>
+                <div class="char-preset" onclick="selectChar(this)"><img src="https://img.freepik.com/free-photo/view-3d-dog-wearing-suit_23-2150746436.jpg" class="w-full h-full object-cover"></div>
+            </div>
+            <textarea rows="4" class="w-full bg-slate-900 border border-white/10 rounded-[2.5rem] p-8 text-xl text-white outline-none focus:border-emerald-500 shadow-inner" placeholder="ပြောမည့် စကားလုံးများကို ရေးပါ..."></textarea>
+            <button class="btn-action w-full bg-emerald-600 text-2xl uppercase tracking-widest shadow-emerald-500/20">Start Talking (၃ CR)</button>
+        </div>
+    </div>
+
+    <!-- 🎞️ PAGE 3: RUNWAY AI -->
+    <div id="runway-studio" class="studio-card hidden space-y-12 animate__animated animate__fadeIn text-center">
+        <h2 class="text-6xl font-black uppercase tracking-tighter text-center">Runway <span class="text-blue-500">Cinema</span></h2>
+        <div class="grid lg:grid-cols-2 gap-12 text-center">
+            <div class="premium-card p-12 border-t-8 border-blue-500 space-y-8 shadow-2xl">
+                <h3 class="text-2xl font-black uppercase text-blue-400 text-center">Cinema Director</h3>
+                <textarea rows="5" class="w-full bg-slate-900 border border-white/10 rounded-3xl p-8 text-xl text-white outline-none focus:border-blue-500 shadow-inner" placeholder="ဗီဒီယိုဖန်တီးမည့် ဇာတ်လမ်းကို မြန်မာလို ရေးပါ..."></textarea>
+                <button class="btn-action w-full text-xl uppercase tracking-widest">ဗီဒီယို ဖန်တီးမည် (၅ CR)</button>
+            </div>
+            <div class="premium-card p-12 border-t-8 border-pink-500 space-y-8 shadow-2xl text-center">
+                <h3 class="text-2xl font-black uppercase text-pink-500 text-center">Motion Acting</h3>
+                <div class="grid grid-cols-2 gap-6 h-56">
+                    <div class="upload-box text-center text-[10px] font-black uppercase" onclick="triggerUpload('act-avatar')">
+                        <input type="file" id="act-avatar" class="hidden">
+                        <div><i class="fa-solid fa-user-tie text-2xl mb-2 opacity-20"></i><br>Avatar</div>
+                    </div>
+                    <div class="upload-box text-center text-[10px] font-black uppercase" onclick="triggerUpload('act-video')">
+                        <input type="file" id="act-video" class="hidden">
+                        <div><i class="fa-solid fa-video text-2xl mb-2 opacity-20"></i><br>Action</div>
+                    </div>
+                </div>
+                <button class="btn-action w-full bg-pink-600 text-xl uppercase tracking-widest shadow-pink-500/20">Start Sync (၁၀ CR)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🏦 PAGE 4: ACCOUNT HUB (Side-by-Side UI) -->
+    <div id="account-studio" class="studio-card hidden animate-fade space-y-16 text-center">
+         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mx-auto text-center">
+            <!-- Wallet Section -->
+            <div class="premium-card p-12 border-t-8 border-indigo-500 text-center animate__animated animate__fadeInLeft shadow-2xl">
+                <h2 class="text-3xl font-black mb-10 uppercase text-center"><i class="fas fa-university text-indigo-400"></i> Wallet Topup</h2>
+                <div class="bg-gradient-to-br from-green-600 to-emerald-900 p-12 rounded-[3.5rem] border border-white/20 text-center mb-10 shadow-xl">
+                    <p class="text-[10px] font-black text-emerald-100 uppercase tracking-[0.5em] mb-4">Kasikornbank</p>
+                    <h4 class="text-4xl font-black text-white tracking-widest">018-1-87226-8</h4>
+                </div>
+                <input id="redeemInputTop" type="text" placeholder="LPY-XXXX-XXXX" class="w-full p-6 bg-slate-900/60 border border-white/10 rounded-3xl text-center font-black text-3xl uppercase text-white mb-8 shadow-inner">
+                <button onclick="handleRedeemCode()" class="btn-action w-full text-xl uppercase tracking-widest shadow-indigo-500/20">Activate Credits</button>
+            </div>
+
+            <!-- Payment Slip Section (Fixed Resend) -->
+            <div class="premium-card p-12 border-t-8 border-emerald-500 text-center animate__animated animate__fadeInRight shadow-2xl">
+                <h2 class="text-3xl font-black mb-10 uppercase tracking-tight">Payment Slip</h2>
+                <div class="bg-slate-900/50 p-16 rounded-[3.5rem] border-2 border-dashed border-white/10 cursor-pointer relative overflow-hidden group mb-6 hover:border-emerald-500 transition-all shadow-inner" id="slip-box" onclick="document.getElementById('slipFile').click()">
+                    <input type="file" id="slipFile" accept="image/*" class="hidden" onchange="handleFileSelect(event)">
+                    <i id="slip-icon" class="fas fa-cloud-upload-alt text-7xl text-emerald-500/30 mb-6"></i>
+                    <img id="slip-preview" class="hidden absolute inset-0 w-full h-full object-contain bg-black p-6">
+                </div>
+                <div class="space-y-2 mb-8 text-left px-4">
+                    <p class="text-[10px] font-black text-emerald-400 uppercase tracking-widest ml-2">Email Address (ကုဒ်လက်ခံရန် Gmail)</p>
+                    <input id="slipEmailInput" type="email" placeholder="your-email@gmail.com" class="w-full p-5 bg-slate-900 border border-white/10 rounded-2xl text-center font-black text-white outline-none focus:border-emerald-500 shadow-inner">
+                </div>
+                <button id="send-slip-btn" onclick="handleUploadSlip()" class="btn-action w-full bg-emerald-600 text-xl uppercase tracking-widest shadow-lg">SEND SLIP (ပေးပို့မည်)</button>
+                
+                <div class="mt-16 pt-10 border-t border-white/10 text-center">
+                    <button id="adminBtnEnter" onclick="unlockAdmin()" class="px-10 py-4 bg-yellow-500 text-black font-black rounded-xl text-[10px] uppercase shadow-xl hover:scale-105 transition-all">Admin Access</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🛡️ ADMIN DASHBOARD (VISUAL SLIP & QUICK SEND FIXED) -->
+        <div id="admin-content-panel" class="hidden premium-card p-12 border-t-8 border-yellow-500 text-center space-y-12 bg-yellow-500/5 shadow-2xl animate__animated animate__fadeInUp">
+            <h2 class="text-3xl font-black uppercase text-yellow-500"><i class="fa-solid fa-shield-halved mr-3"></i> Admin Dashboard</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-12 text-center">
+                <!-- License Generator & Alarm Control -->
+                <div class="p-8 bg-black/40 rounded-[3rem] border border-white/10 space-y-6 h-fit">
+                    <h4 class="text-lg font-black uppercase text-yellow-500">License Generator</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <select id="admin-credit-val" class="p-4 bg-slate-900 border border-white/10 rounded-2xl text-white font-black text-center outline-none">
+                            <option value="100">100 CR</option><option value="500">500 CR</option><option value="1000">1000 CR</option>
+                        </select>
+                        <input id="admin-code-count" type="number" value="1" min="1" max="100" class="p-4 bg-slate-900 border border-white/10 rounded-2xl text-center font-black text-white" placeholder="Count">
+                    </div>
+                    <button onclick="adminGenerateKeys()" class="btn-action w-full uppercase bg-yellow-500 text-black shadow-lg">Generate Codes Now</button>
+                    
+                    <div class="h-[1px] bg-white/5 my-8"></div>
+                    
+                    <!-- 🚨 SIREN ALARM CONTROL (Highlighted) -->
+                    <button onclick="stopAlarm()" id="stopAlarmBtn" class="hidden w-full py-8 bg-red-600 text-white rounded-2xl font-black uppercase animate-pulse shadow-2xl flex flex-col items-center justify-center gap-2">
+                        <i class="fa-solid fa-bell-slash text-2xl"></i>
+                        <span>Stop Siren Alarm</span>
+                    </button>
+                </div>
+
+                <div class="p-8 bg-black/40 rounded-[3rem] border border-white/10 space-y-6">
+                    <h4 class="text-xl font-black uppercase text-emerald-400">Incoming Slips</h4>
+                    <div id="admin-slip-list" class="max-h-[800px] overflow-y-auto custom-scrollbar p-2 text-left">
+                        <p class="text-slate-600 italic text-center py-20 uppercase tracking-widest opacity-30 font-black text-center">Waiting for Slips...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div class="fixed bottom-10 left-10 z-[1000] flex flex-col gap-4">
+    <a href="tel:0875718481" class="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center text-white text-3xl shadow-2xl animate__animated animate__pulse animate__infinite"><i class="fa-solid fa-phone"></i></a>
+</div>
+
+<!-- 📦 Master Core Logic (Modular Firebase v11) -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.3.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, signInWithPopup, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/11.3.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, collection, query, addDoc, serverTimestamp, orderBy, limit, deleteDoc } from "https://www.gstatic.com/firebasejs/11.3.0/firebase-firestore.js";
+
+    // 🛡️ Firebase Config
+    const firebaseConfig = {
+        apiKey: "AIzaSyAcZlllvWOduAmGwbhMHDJPIoKQ54DflsA",
+        authDomain: "laypyay-ai.firebaseapp.com",
+        projectId: "laypyay-ai",
+        storageBucket: "laypyay-ai.firebasestorage.app",
+        messagingSenderId: "949130826986",
+        appId: "1:949130826986:web:dac46d25ad05d78f3b3393"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const appId = 'laypyay-ai';
+    const adminPass = 'Aung128130';
+    const tunnelUrl = "https://api.laypyayai.com"
+
+    let currentUserData = null;
+    let selectedVoiceID = 'female_1';
+    let selectedSlipBase64 = "";
+    
+    // 📢 SIREN AUDIO (Ensuring user interaction primes it)
+    let alarmSound = new Audio("https://www.soundjay.com/buttons/sounds/button-10.mp3");
+    alarmSound.loop = true;
+    let isAudioPrimed = false;
+
+    // --- 🎙️ AUDIO PRIMING (Force Activate) ---
+    window.primeAudio = () => {
+        if (!isAudioPrimed) {
+            alarmSound.play().then(() => {
+                alarmSound.pause();
+                alarmSound.currentTime = 0;
+                isAudioPrimed = true;
+                console.log("Audio System Active.");
+            }).catch(e => console.log("Waiting for user to click..."));
+        }
+    };
+
+    window.primeAudioAndHide = () => {
+        window.primeAudio();
+        document.getElementById('audioInitBanner').style.display = 'none';
+    };
+
+    // --- 🎙️ VOICE SELECTION FIXED LOGIC ---
+    window.selectVoiceID = (id) => {
+        selectedVoiceID = id;
+        document.querySelectorAll('.voice-chip').forEach(chip => {
+            chip.classList.toggle('active', chip.id === `v-${id}`);
+        });
+        console.log("Voice Selected:", selectedVoiceID);
+    };
+
+    // --- 🎙️ VOICE GENERATION (SAFE ASYNC) ---
+    window.runVoiceOnly = async () => {
+        const textInput = document.getElementById("voiceOnlyInput");
+        const text = textInput.value.trim();
+        if (!text) return alert("စာသား အရင်ရိုက်ပါခင်ဗျာ။");
+        
+        if (!currentUserData || (currentUserData.balance || 0) < 1) {
+            return alert("Credit မလုံလောက်ပါ။ ကျေးဇူးပြု၍ Google ဖြင့် Login အရင်ဝင်ပေးပါခင်ဗျာ။");
+        }
+
+        const btn = document.getElementById('voiceBtn');
+        const oldText = btn.innerText;
+        btn.disabled = true; 
+        btn.innerText = "AI Processing...";
+
+        try {
+            const res = await fetch(`${tunnelUrl}/generate-voice`, {
+                method: "POST",
+                mode: "cors",
+                headers: { "Content-Type": "application/json", "Bypass-Tunnel-Reminder": "true" },
+                body: JSON.stringify({ text, voice: selectedVoiceID })
+            });
+            
+            if (!res.ok) throw new Error("Backend Connection Error");
+
+            const data = await res.json();
+            if (data.audioBase64) {
+                // Deduct Credit (Only if Google User)
+                if (auth.currentUser && !auth.currentUser.isAnonymous) {
+                    const userRef = doc(db, "artifacts", appId, "users", auth.currentUser.uid, "account", "data");
+                    await updateDoc(userRef, { balance: (currentUserData.balance || 1) - 1 });
+                }
+                new Audio("data:audio/wav;base64," + data.audioBase64).play();
+            } else { 
+                alert("API Error: " + (data.message || "Unknown error")); 
+            }
+        } catch (e) { 
+            console.error("Fetch failure:", e);
+            alert("Connection Error: Backend နှင့် ချိတ်ဆက်၍ မရပါခင်ဗျာ။"); 
+        } finally { 
+            btn.disabled = false; 
+            btn.innerText = oldText; 
+        }
+    };
+
+    // --- 🔐 AUTH INITIALIZATION ---
+    const initApp = async () => {
+        try {
+            await setPersistence(auth, browserLocalPersistence);
+            onAuthStateChanged(auth, async (user) => {
+                const infoPanel = document.getElementById('userInfoPanel');
+                const loginBtn = document.getElementById('loginBtn');
+                const emailText = document.getElementById('displayEmail');
+                const creditsDisplay = document.getElementById('userCreditsDisplay');
+
+                if (user && !user.isAnonymous) {
+                    if(infoPanel) infoPanel.classList.remove('hidden');
+                    if(loginBtn) loginBtn.classList.add('hidden');
+                    if(emailText) emailText.innerText = user.email;
+
+                    const userDocRef = doc(db, "artifacts", appId, "users", user.uid, "account", "data");
+                    onSnapshot(userDocRef, (snap) => {
+                        if (snap.exists()) {
+                            currentUserData = snap.data();
+                            if(creditsDisplay) creditsDisplay.innerText = currentUserData.balance || 0;
+                        } else {
+                            setDoc(userDocRef, { balance: 10, email: user.email, createdAt: serverTimestamp() });
+                        }
+                    });
+                } else {
+                    if(!user) await signInAnonymously(auth);
+                    if(infoPanel) infoPanel.classList.add('hidden');
+                    if(loginBtn) loginBtn.classList.remove('hidden');
+                    currentUserData = { balance: 10 };
+                    if(creditsDisplay) creditsDisplay.innerText = "10";
+                }
+            });
+        } catch(e) { console.error("Auth initialization failed:", e); }
+    };
+    initApp();
+
+    // --- 🏦 SLIP & WALLET LOGIC (FIXED RESEND) ---
+    window.handleFileSelect = (e) => {
+        const file = e.target.files[0]; if(!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            selectedSlipBase64 = ev.target.result;
+            const preview = document.getElementById('slip-preview');
+            preview.src = selectedSlipBase64;
+            preview.classList.remove('hidden');
+            const icon = document.getElementById('slip-icon');
+            if(icon) icon.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+    };
+
+    window.handleUploadSlip = async () => {
+        const gmail = document.getElementById('slipEmailInput').value.trim();
+        if(!gmail || !selectedSlipBase64) return alert("Email နှင့် စလစ်ပုံ ဖြည့်သွင်းပေးပါခင်ဗျာ။");
+        const btn = document.getElementById('send-slip-btn');
+        btn.disabled = true; btn.innerText = "Sending...";
+        try {
+            await addDoc(collection(db, "artifacts", appId, "public", "data", "payment_slips"), {
+                uid: auth.currentUser?.uid || "guest", email: gmail, image: selectedSlipBase64, uploadedAt: serverTimestamp()
+            });
+            alert("စလစ်ပေးပို့မှု အောင်မြင်ပါသည်။ Admin မှ စစ်ဆေးပေးပါမည်။");
+            
+            // 🔄 RESET UI TO ALLOW RESEND
+            document.getElementById('slip-preview').classList.add('hidden');
+            document.getElementById('slip-icon').classList.remove('hidden');
+            document.getElementById('slipEmailInput').value = "";
+            document.getElementById('slipFile').value = "";
+            selectedSlipBase64 = "";
+            btn.disabled = false; btn.innerText = "SEND SLIP (ပေးပို့မည်)";
+        } catch(e) { alert("Error: " + e.message); btn.disabled = false; btn.innerText = "SEND SLIP (ပေးပို့မည်)"; }
+    };
+
+    window.handleRedeemCode = async () => {
+        const code = document.getElementById('redeemInputTop').value.trim().toUpperCase();
+        if(!code) return alert("ကုဒ်ရိုက်ထည့်ပါ");
+        const codeRef = doc(db, "artifacts", appId, "public", "data", "redeem_codes", code);
+        const snap = await getDoc(codeRef);
+        if(snap.exists() && !snap.data().isUsed) {
+            const userRef = doc(db, "artifacts", appId, "users", auth.currentUser.uid, "account", "data");
+            await updateDoc(userRef, { balance: (currentUserData.balance || 0) + snap.data().credits });
+            await updateDoc(codeRef, { isUsed: true, usedBy: auth.currentUser.email, usedAt: serverTimestamp() });
+            alert("Credits အောင်မြင်စွာ ဖြည့်ပြီးပါပြီ!");
+            document.getElementById('redeemInputTop').value = "";
+        } else { alert("ကုဒ်အမှား သို့မဟုတ် အသုံးပြုပြီးသား ဖြစ်နေပါသည်!"); }
+    };
+
+    // --- 🛡️ ADMIN PANEL (VISUAL SLIP & SIREN ALARM FIXED) ---
+    window.unlockAdmin = () => { 
+        if (prompt("Admin Pass:") === adminPass) { 
+            document.getElementById('adminBtnEnter').classList.add('hidden'); 
+            document.getElementById('admin-content-panel').classList.remove('hidden'); 
+            window.primeAudio(); // Primary requirement
+            startSlipListener(); 
+        } 
+    };
+    
+    function startSlipListener() {
+        const q = query(collection(db, "artifacts", appId, "public", "data", "payment_slips"), orderBy("uploadedAt", "desc"), limit(15));
+        let isFirstLoad = true;
+        onSnapshot(q, (snap) => {
+            const list = document.getElementById('admin-slip-list'); 
+            if(!list) return;
+            list.innerHTML = "";
+            if(snap.empty) { list.innerHTML = "<p class='text-slate-600 text-center py-20 uppercase tracking-widest opacity-30 font-black text-center'>Waiting for Slips...</p>"; return; }
+            
+            snap.forEach(docSnap => {
+                const data = docSnap.data();
+                const card = document.createElement('div');
+                card.className = "admin-slip-card animate__animated animate__fadeInUp";
+                card.innerHTML = `
+                    <div class="flex justify-between items-center mb-2">
+                        <p class="text-xs font-black text-emerald-400 truncate pr-8">${data.email || 'Guest'}</p>
+                        <i class="fa-solid fa-trash delete-btn text-red-500" onclick="deleteSlip('${docSnap.id}')"></i>
+                    </div>
+                    <img src="${data.image}" class="admin-slip-img">
+                    <p class="text-[8px] opacity-40 mt-3 text-right">${data.uploadedAt ? new Date(data.uploadedAt.seconds * 1000).toLocaleString() : 'Just now'}</p>
+                    <!-- 💎 QUICK SEND BACK BUTTON (Matching image_6a2c83.jpg) -->
+                    <button class="quick-send-btn" onclick="quickSendCode('${data.email}')">QUICK SEND CODE</button>
+                `;
+                list.appendChild(card);
+            });
+
+            // 🚨 SIREN ALARM TRIGGER
+            if(!isFirstLoad && snap.docChanges().some(c => c.type === 'added')) {
+                alarmSound.play().catch(e => console.log("Sound interaction required"));
+                document.getElementById('stopAlarmBtn').classList.remove('hidden');
+            }
+            isFirstLoad = false;
+        });
+    }
+
+    window.stopAlarm = () => { 
+        alarmSound.pause(); 
+        alarmSound.currentTime = 0; 
+        document.getElementById('stopAlarmBtn').classList.add('hidden'); 
+    };
+    
+    window.deleteSlip = async (id) => {
+        if(confirm("ဤစလစ်ကို ဖျက်မည်မှာ သေချာပါသလား?")) {
+            await deleteDoc(doc(db, "artifacts", appId, "public", "data", "payment_slips", id));
+        }
+    };
+
+    window.quickSendCode = async (email) => {
+        const amt = parseInt(document.getElementById('admin-credit-val').value) || 100;
+        const code = `LPY-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+        try {
+            await setDoc(doc(db, "artifacts", appId, "public", "data", "redeem_codes", code), { credits: amt, isUsed: false, createdAt: serverTimestamp() });
+            alert(`Generated for ${email}:\n\nCode: ${code}\n(ဤကုဒ်ကို ကော်ပီကူးယူပြီး ပို့ပေးပါခင်ဗျာ)`);
+        } catch(e) { alert("Error: " + e.message); }
+    };
+
+    window.adminGenerateKeys = async () => {
+        const amtVal = document.getElementById('admin-credit-val');
+        const countVal = document.getElementById('admin-code-count');
+        if(!amtVal || !countVal) return;
+
+        const amt = parseInt(amtVal.value);
+        const count = parseInt(countVal.value) || 1;
+        try {
+            for(let i=0; i<count; i++) {
+                const code = `LPY-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+                await setDoc(doc(db, "artifacts", appId, "public", "data", "redeem_codes", code), { credits: amt, isUsed: false, createdAt: serverTimestamp() });
+            }
+            alert(`အောင်မြင်စွာ ကုဒ်ပေါင်း (${count}) ခု ထုတ်ပြီးပါပြီခင်ဗျာ။`);
+        } catch(e) { alert("Generate Error: " + e.message); }
+    };
+
+    // UI Helpers
+    window.toggleHeader = () => document.getElementById('mainHeader').classList.toggle('header-collapsed');
+    window.switchStudio = (type) => {
+        document.querySelectorAll('.studio-card').forEach(c => c.classList.add('hidden'));
+        const target = document.getElementById(type + '-studio');
+        if(target) target.classList.remove('hidden');
+        document.querySelectorAll('.nav-tab').forEach(b => {
+            b.classList.remove('active');
+            if(b.id === 'tab-' + type) b.classList.add('active');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.selectChar = (el) => {
+        document.querySelectorAll('.char-preset').forEach(p => p.classList.remove('active'));
+        el.classList.add('active');
+    };
+    window.logout = async () => { if(confirm("ထွက်မှာ သေချာပါသလား?")) { await signOut(auth); location.reload(); } };
+    window.loginWithGoogle = async () => { try { await signInWithPopup(auth, new GoogleAuthProvider()); } catch (e) { alert("Login Error: Identity Toolkit API ကို Enable လုပ်ထားကြောင်း သေချာပါစေ။"); } };
+    window.triggerUpload = (id) => document.getElementById(id).click();
+</script>
+</body>
+</html>
